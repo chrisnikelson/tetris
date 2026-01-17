@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fhenix Tetris</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-branding">
+        <div class="fhenix-logo-bg">FHENIX</div>
+    </div>
+    
+    <div class="game-container">
+        <div class="sidebar left-sidebar">
+            <div class="card glass">
+                <h2>HOLD</h2>
+                <canvas id="hold-canvas" width="80" height="80"></canvas>
+            </div>
+            <div class="card glass instructions">
+                <h3>CONTROLS</h3>
+                <p><span>← →</span> Move</p>
+                <p><span>↑</span> Rotate</p>
+                <p><span>↓</span> Soft Drop</p>
+                <p><span>Space</span> Hard Drop</p>
+                <p><span>C</span> Hold</p>
+            </div>
+        </div>
+
+        <div class="main-stage glass">
+            <canvas id="tetris-canvas" width="300" height="600"></canvas>
+            <div id="game-overlay" class="overlay hidden">
+                <h1 id="overlay-title">PAUSED</h1>
+                <p id="overlay-message">Press SPACE to Resume</p>
+                <button id="start-btn" class="btn">START GAME</button>
+            </div>
+        </div>
+
+        <div class="sidebar right-sidebar">
+            <div class="card glass">
+                <h2>SCORE</h2>
+                <div id="score" class="stat-value">0</div>
+            </div>
+            <div class="card glass">
+                <h2>LEVEL</h2>
+                <div id="level" class="stat-value">1</div>
+            </div>
+            <div class="card glass">
+                <h2>LINES</h2>
+                <div id="lines" class="stat-value">0</div>
+            </div>
+            <div class="card glass">
+                <h2>NEXT</h2>
+                <canvas id="next-canvas" width="80" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+:root {
+    --bg-primary: #0a192f;
+    --bg-accent: #112240;
+    --text-primary: #e6f1ff;
+    --text-accent: #64ffda;
+    --primary-blue: #007bff;
+    --secondary-blue: #0056b3;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --fhenix-brand: rgba(0, 123, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    background: radial-gradient(circle at top right, #1a3a5c 0%, #0a192f 100%);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.background-branding {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.fhenix-logo-bg {
+    font-size: 20vw;
+    font-weight: 700;
+    color: var(--fhenix-brand);
+    letter-spacing: 20px;
+    transform: rotate(-10deg);
+    user-select: none;
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 150px;
+}
+
+.card {
+    padding: 15px;
+    text-align: center;
+}
+
+.card h2 {
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    color: var(--text-secondary); /* Needs definition or fallback */
+    color: #8892b0;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.instructions h3 {
+    margin-top: 5px;
+    font-size: 0.8em;
+    color: var(--primary-blue);
+}
+
+.instructions p {
+    font-size: 0.7em;
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    color: #a8b2d1;
+}
+
+.instructions span {
+    font-weight: 700;
+    color: var(--white);
+}
+
+.main-stage {
+    position: relative;
+    padding: 10px;
+}
+
+canvas#tetris-canvas {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 25, 47, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay h1 {
+    font-size: 3em;
+    margin: 0 0 10px 0;
+    color: var(--white);
+    text-shadow: 0 0 10px var(--primary-blue);
+}
+
+.overlay p {
+    color: var(--text-accent);
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2em;
+    font-family: inherit;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.6);
+    background: var(--secondary-blue);
+}
